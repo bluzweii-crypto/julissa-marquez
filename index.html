@@ -365,12 +365,13 @@
     .trova__cifra span { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.78); max-width: 220px; line-height: 1.4; }
     .trova__firma { font-size: 0.78rem !important; font-weight: 700 !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dorado-suave) !important; margin: 0 !important; }
 
-    .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .galeria--tres { max-width: 1040px; margin: 0 auto; gap: 24px; }
-    .galeria__item { position: relative; margin: 0; overflow: hidden; border-radius: 10px; aspect-ratio: 4 / 3; border: 1px solid var(--dorado-linea); background: var(--gris); }
+    .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .galeria__item { position: relative; margin: 0; overflow: hidden; border-radius: 10px; aspect-ratio: 4 / 5; border: 1px solid var(--dorado-linea); background: var(--gris); }
     .galeria__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
     .galeria__item:hover img { transform: scale(1.06); }
+    .galeria__num { position: absolute; top: 12px; left: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(5,47,44,0.82); border: 1px solid rgba(201,168,106,0.75); color: var(--dorado-suave); font-family: var(--serif); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.02em; backdrop-filter: blur(4px); }
     .galeria__item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 14px; background: linear-gradient(180deg, transparent, rgba(5,47,44,0.85)); color: #fff; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .galeria__item:last-child:nth-child(3n + 1) { grid-column: 2; }
 
     .video-marco { max-width: 980px; margin: 0 auto; padding: 14px; border: 1px solid var(--dorado-linea); border-radius: 18px; background: #fff; box-shadow: 0 18px 50px rgba(7,63,59,0.06); }
     .video-marco__inner { aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid rgba(201,168,106,0.3); background: linear-gradient(180deg, #F7FAF9 0%, #E8EFED 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 28px; position: relative; overflow: hidden; }
@@ -426,6 +427,7 @@
       .hero__marco { aspect-ratio: 4 / 4.4; }
       .grid-3, .grid-5 { grid-template-columns: repeat(2, 1fr); }
       .galeria { grid-template-columns: repeat(2, 1fr); }
+      .galeria__item:last-child:nth-child(3n + 1) { grid-column: auto; }
       .trova__panel { grid-template-columns: 1fr; gap: 32px; padding: 44px 34px; text-align: center; }
       .trova__logos { align-items: center; }
       .trova__cifra { justify-content: center; }
@@ -601,10 +603,20 @@
           <p class="lead">Una muestra de proyectos que hemos acompañado y llevado a buen término. Cada obra representa el resultado de una visión estratégica y un trabajo en equipo.</p>
           <div class="linea-dorada"></div>
         </div>
-        <div class="galeria galeria--tres">
-          <figure class="galeria__item"><img src="img/proyectos/proyecto-10.jpg" alt="Proyecto culminado" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
-          <figure class="galeria__item"><img src="img/proyectos/proyecto-11.jpg" alt="Proyecto culminado" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
-          <figure class="galeria__item"><img src="img/proyectos/proyecto-12.jpg" alt="Proyecto culminado" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+        <div class="galeria">
+          <figure class="galeria__item"><span class="galeria__num">01</span><img src="propiedades/Imagen1.jpg" alt="Proyecto culminado 1" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">02</span><img src="propiedades/Imagen2.jpg" alt="Proyecto culminado 2" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">03</span><img src="propiedades/Imagen3.jpg" alt="Proyecto culminado 3" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">04</span><img src="propiedades/Imagen6.png" alt="Proyecto culminado 4" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">05</span><img src="propiedades/WhatsApp%20Image%202024-07-26%20at%2019.54.14.jpeg" alt="Proyecto culminado 5" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">06</span><img src="propiedades/WhatsApp%20Image%202025-03-30%20at%2011.58.28%20AM.jpeg" alt="Proyecto culminado 6" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">07</span><img src="propiedades/WhatsApp%20Image%202025-07-18%20at%2010.54.48%20PM.jpeg" alt="Proyecto culminado 7" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">08</span><img src="propiedades/WhatsApp%20Image%202026-12-04%20at%2012.18.47%20PM%20%281%29.jpeg" alt="Proyecto culminado 8" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">09</span><img src="propiedades/WhatsApp%20Image%202026-12-04%20at%2012.18.47%20PM%20%282%29.jpeg" alt="Proyecto culminado 9" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">10</span><img src="propiedades/WhatsApp%20Image%202026-12-04%20at%2012.18.47%20PM%20%283%29.jpeg" alt="Proyecto culminado 10" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">11</span><img src="propiedades/WhatsApp%20Image%202026-12-04%20at%2012.18.47%20PM%20%286%29.jpeg" alt="Proyecto culminado 11" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">12</span><img src="propiedades/WhatsApp%20Image%202026-12-04%20at%2012.18.47%20PM%20%287%29.jpeg" alt="Proyecto culminado 12" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><span class="galeria__num">13</span><img src="propiedades/WhatsApp%20Image%202026-12-04%20at%2012.36.51%20PM.jpeg" alt="Proyecto culminado 13" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
         </div>
         <div style="text-align:center; margin-top:40px;">
           <a href="#contacto" class="btn">Conocer oportunidades <span class="btn__arrow">→</span></a>
@@ -692,7 +704,7 @@
         <div class="trova__panel">
           <div class="trova__logos">
             <span class="eyebrow">Respaldo empresarial</span>
-            <img src="img/logo-trova-blanco.png" alt="Inversiones Trova" loading="lazy">
+            <img src="https://julissamarquez-inversiones.vercel.app/img/logo-trova-blanco.png" alt="Inversiones Trova" loading="lazy">
             <span class="trova__sep" aria-hidden="true"></span>
             <img class="trova__logo-julissa" src="img/logo-julissa-blanco.png" alt="Julissa Márquez" loading="lazy">
           </div>
