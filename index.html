@@ -30,6 +30,9 @@
       --texto: #183331;
       --texto-suave: #58706E;
       --borde: rgba(7, 63, 59, 0.12);
+      --dorado: #C9A86A;
+      --dorado-suave: #E8D9B8;
+      --dorado-linea: rgba(201, 168, 106, 0.55);
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
@@ -55,6 +58,8 @@
     .section--oscuro { background: var(--petroleo); color: var(--blanco); }
     .section__head { max-width: 780px; margin-bottom: 56px; }
     .section--gris .section__head, .section--claro .section__head { margin-left: auto; margin-right: auto; text-align: center; }
+    .linea-dorada { width: 72px; height: 2px; background: linear-gradient(90deg, transparent, var(--dorado), transparent); margin: 20px auto 0; }
+    .section--oscuro .linea-dorada { background: linear-gradient(90deg, transparent, var(--dorado-suave), transparent); }
 
     .eyebrow {
       display: inline-flex;
@@ -67,13 +72,14 @@
       color: var(--turquesa);
       margin-bottom: 18px;
     }
-    .eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--dorado); }
     .section--oscuro .eyebrow { color: #8FD6CC; }
 
-    h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.1; margin: 0; letter-spacing: -0.015em; }
-    h1 { font-size: clamp(3.1rem, 6.2vw, 5.35rem); }
-    h2 { font-size: clamp(2.35rem, 4.4vw, 3.6rem); }
-    h3 { font-size: 1.55rem; }
+    h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(3.1rem, 6.2vw, 5.35rem); font-weight: 700; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.18; }
+    h3 { font-size: 1.55rem; font-weight: 700; }
+    .section__head h2 { margin-bottom: 10px; }
     p { margin: 0 0 16px; }
     .lead { font-size: 1.08rem; color: var(--texto-suave); max-width: 640px; }
     .section--oscuro .lead { color: rgba(255,255,255,0.72); }
@@ -110,25 +116,26 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255,255,255,0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--borde);
+      background: linear-gradient(90deg, var(--petroleo-profundo) 0%, var(--petroleo) 100%);
+      border-bottom: 1px solid rgba(201,168,106,0.28);
+      box-shadow: 0 8px 28px rgba(5,47,44,0.18);
     }
-    .site-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 78px; gap: 24px; }
+    .site-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 84px; gap: 24px; }
     .marca { display: flex; align-items: center; gap: 12px; }
     .marca__simbolo {
-      width: 38px; height: 38px; border-radius: 50%;
+      width: 40px; height: 40px; border-radius: 50%;
       display: grid; place-items: center;
-      background: var(--petroleo); color: var(--blanco);
+      background: rgba(255,255,255,0.1); color: var(--dorado-suave);
+      border: 1px solid rgba(201,168,106,0.45);
       font-family: var(--serif); font-size: 1.15rem; font-weight: 700;
     }
-    .marca__texto { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; line-height: 1.1; }
-    .marca__texto small { display: block; font-family: var(--sans); font-size: 0.57rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--turquesa); margin-top: 3px; }
-    .nav { display: flex; align-items: center; gap: 30px; }
-    .nav a { font-size: 0.82rem; font-weight: 500; color: var(--texto); transition: color .2s ease; }
-    .nav a:hover { color: var(--turquesa); }
-    .nav__cta { display: inline-flex; }
-    .menu-btn { display: none; background: none; border: 0; cursor: pointer; font-size: 1.5rem; color: var(--petroleo); padding: 6px; }
+    .marca__texto { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.1; color: #F6FBFA; }
+    .marca__texto small { display: block; font-family: var(--sans); font-size: 0.57rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dorado-suave); margin-top: 4px; }
+    .nav { display: flex; align-items: center; justify-content: flex-end; gap: 22px; }
+    .nav a { font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.88); transition: color .2s ease; white-space: nowrap; }
+    .nav a:hover { color: var(--dorado-suave); }
+    .nav__cta { display: none; }
+    .menu-btn { display: none; background: none; border: 0; cursor: pointer; font-size: 1.7rem; color: #F6FBFA; padding: 6px; }
 
     .hero {
       position: relative;
@@ -187,51 +194,57 @@
 
     .tarjeta {
       background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 6px;
+      border: 1px solid var(--dorado-linea);
+      border-radius: 8px;
       padding: 34px 30px;
       transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+      position: relative;
     }
-    .tarjeta:hover { transform: translateY(-5px); box-shadow: 0 22px 45px rgba(7,63,59,0.09); border-color: rgba(22,140,131,0.3); }
+    .tarjeta:hover { transform: translateY(-5px); box-shadow: 0 22px 45px rgba(7,63,59,0.09); border-color: var(--dorado); }
     .tarjeta__num { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: rgba(22,140,131,0.35); margin-bottom: 18px; }
     .tarjeta h3 { margin-bottom: 12px; }
     .tarjeta p { color: var(--texto-suave); font-size: 0.94rem; margin-bottom: 0; }
     .tarjeta__icono { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(22,140,131,0.1); color: var(--turquesa); font-size: 1.2rem; margin-bottom: 22px; }
 
     .camino { display: flex; flex-direction: column; min-height: 300px; }
-    .camino__num { font-family: var(--serif); font-size: 2.2rem; color: var(--turquesa); line-height: 1; margin-bottom: 20px; }
+    .camino__num { font-family: var(--serif); font-size: 2.2rem; color: var(--dorado); line-height: 1; margin-bottom: 20px; font-weight: 700; }
     .camino h3 { font-size: 1.42rem; margin-bottom: 14px; }
     .camino p { flex: 1; font-size: 0.93rem; }
     .camino .btn { margin-top: 26px; align-self: flex-start; }
 
     .proyecto {
       background: var(--blanco);
-      border: 1px solid var(--borde);
-      border-radius: 6px;
+      border: 1px solid var(--dorado-linea);
+      border-radius: 10px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       transition: transform .25s ease, box-shadow .25s ease;
     }
-    .proyecto:hover { transform: translateY(-4px); box-shadow: 0 20px 42px rgba(7,63,59,0.08); }
+    .proyecto:hover { transform: translateY(-4px); box-shadow: 0 20px 42px rgba(7,63,59,0.08); border-color: var(--dorado); }
     .proyecto__foto {
-      aspect-ratio: 16 / 10;
-      background: repeating-linear-gradient(135deg, #E8EFED, #E8EFED 10px, #DDE8E5 10px, #DDE8E5 20px);
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(180deg, #F6F9F8 0%, #E8EFED 100%);
       display: grid; place-items: center;
       color: var(--petroleo);
-      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-      text-align: center; padding: 20px;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      text-align: center; padding: 24px;
+      border-bottom: 1px solid var(--dorado-linea);
+      position: relative;
     }
+    .proyecto__foto::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(201,168,106,0.35); border-radius: 4px; pointer-events: none; }
     .proyecto__cuerpo { padding: 26px; flex: 1; display: flex; flex-direction: column; }
     .proyecto__cuerpo h3 { font-size: 1.35rem; margin-bottom: 14px; }
     .proyecto__datos { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; font-size: 0.86rem; }
     .proyecto__datos span { color: var(--turquesa); font-weight: 600; }
     .proyecto__cuerpo p { font-size: 0.82rem; color: var(--texto-suave); margin-top: auto; margin-bottom: 0; }
 
-    .testimonio { background: var(--blanco); border: 1px solid var(--borde); border-radius: 6px; padding: 32px; min-height: 230px; }
-    .testimonio__comillas { font-family: var(--serif); font-size: 3rem; line-height: 0.7; color: rgba(22,140,131,0.3); }
-    .testimonio p { font-size: 0.94rem; color: var(--texto-suave); margin: 18px 0; }
-    .testimonio__autor { font-size: 0.8rem; font-weight: 600; color: var(--petroleo); }
+    .testimonio { background: var(--blanco); border: 1px solid var(--dorado-linea); border-radius: 10px; padding: 34px 32px; min-height: 220px; position: relative; }
+    .testimonio::before { content: ""; position: absolute; top: 18px; left: 28px; right: 28px; height: 1px; background: linear-gradient(90deg, var(--dorado), transparent); opacity: 0.7; }
+    .testimonio__foto { width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 18px; border: 2px solid var(--dorado-suave); background: linear-gradient(180deg, #F6F9F8 0%, #E8EFED 100%); display: grid; place-items: center; color: var(--texto-suave); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; box-shadow: 0 8px 20px rgba(7,63,59,0.08); }
+    .testimonio__comillas { font-family: var(--serif); font-size: 3rem; line-height: 0.7; color: rgba(22,140,131,0.3); text-align: center; }
+    .testimonio p { font-size: 0.94rem; color: var(--texto-suave); margin: 18px 0; text-align: center; }
+    .testimonio__autor { font-size: 0.8rem; font-weight: 700; color: var(--petroleo); text-align: center; text-transform: uppercase; letter-spacing: 0.04em; }
 
     .sobre-mi__visual { position: relative; }
     .sobre-mi__visual img { border-radius: 8px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; width: 100%; }
@@ -239,7 +252,21 @@
     .sobre-mi__texto h2 { margin-bottom: 24px; }
     .sobre-mi__firma { font-family: var(--serif); font-size: 1.9rem; color: var(--turquesa); margin-top: 26px; }
 
-    .formulario { display: grid; gap: 18px; max-width: 660px; margin: 0 auto; }
+    .formulario { display: grid; gap: 18px; max-width: 760px; margin: 0 auto; }
+    .contacto-marco {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 52px 58px;
+      border: 1px solid var(--dorado-linea);
+      border-radius: 120px;
+      background: rgba(255,255,255,0.04);
+      box-shadow: 0 0 0 1px rgba(201,168,106,0.12), 0 24px 70px rgba(0,0,0,0.12);
+      position: relative;
+    }
+    .contacto-marco::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(201,168,106,0.22); border-radius: 108px; pointer-events: none; }
+    .contacto-marco__titulo { text-align: center; margin-bottom: 28px; }
+    .contacto-marco__titulo h3 { color: #F3EBDD; font-size: 1.8rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .contacto-marco__titulo p { color: rgba(255,255,255,0.68); font-size: 0.9rem; margin: 0; }
     .formulario__fila { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .campo { display: flex; flex-direction: column; gap: 7px; }
     .campo label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.8); }
@@ -262,6 +289,96 @@
     .contacto__datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 34px; margin-top: 40px; font-size: 0.88rem; }
     .contacto__datos a { border-bottom: 1px solid rgba(255,255,255,0.35); padding-bottom: 2px; }
     .contacto__datos a:hover { border-color: #8FD6CC; }
+
+    .wa-flotante {
+      position: fixed;
+      right: 24px;
+      bottom: 26px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px 14px 14px;
+      background: #1F8F63;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 34px rgba(5,47,44,0.32);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .wa-flotante:hover { transform: translateY(-3px); background: #25A372; }
+    .wa-flotante__circulo { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.18); display: grid; place-items: center; }
+    .wa-flotante__circulo svg { width: 18px; height: 18px; fill: #fff; }
+    @media (max-width: 640px) {
+      .wa-flotante { right: 16px; bottom: 18px; padding: 12px; }
+      .wa-flotante__texto { display: none; }
+    }
+
+    .redes { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .redes--centro { justify-content: center; margin-top: 28px; }
+    .red-social {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(201,168,106,0.45);
+      background: rgba(255,255,255,0.06);
+      color: #F3EBDD;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .red-social:hover { transform: translateY(-3px); background: var(--turquesa); border-color: var(--turquesa); color: #fff; }
+    .red-social svg { width: 20px; height: 20px; fill: currentColor; display: block; }
+    .red-social--claro { background: #fff; color: var(--petroleo); border-color: var(--dorado-linea); }
+    .red-social--claro:hover { background: var(--petroleo); color: #fff; border-color: var(--petroleo); }
+
+    .trova { background: var(--gris); padding: 76px 0; border-top: 1px solid var(--dorado-linea); }
+    .trova__panel {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 52px;
+      align-items: center;
+      padding: 54px 56px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--petroleo-profundo) 0%, var(--petroleo) 62%, #0C5B54 100%);
+      border: 1px solid rgba(201,168,106,0.35);
+      box-shadow: 0 26px 60px rgba(5,47,44,0.24);
+      color: #fff;
+    }
+    .trova__panel::before { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(201,168,106,0.18); border-radius: 16px; pointer-events: none; z-index: 1; }
+    .trova__panel::after { content: "JM"; position: absolute; right: -24px; bottom: -70px; font-family: var(--serif); font-size: 17rem; font-weight: 700; line-height: 1; color: rgba(255,255,255,0.04); pointer-events: none; }
+    .trova__logos { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .trova__logos .eyebrow { color: var(--dorado-suave); margin: 0 0 6px; }
+    .trova__logos .eyebrow::before { background: var(--dorado-suave); }
+    .trova__logos img { height: 52px; width: auto; max-width: 100%; object-fit: contain; }
+    .trova__logos img.trova__logo-julissa { height: 58px; border-radius: 10px; }
+    .trova__sep { width: 64px; height: 1px; background: linear-gradient(90deg, var(--dorado-suave), transparent); }
+    .trova__contenido { position: relative; z-index: 2; }
+    .trova__contenido h2 { color: #fff; font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 16px; }
+    .trova__lead { font-family: var(--serif); font-size: 1.15rem; font-style: italic; color: var(--dorado-suave); margin: 0 0 18px; line-height: 1.45; }
+    .trova__contenido p { font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.8); margin: 0 0 14px; }
+    .trova__cifra { display: flex; align-items: center; gap: 16px; margin: 24px 0 18px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.12); border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .trova__cifra strong { font-family: var(--serif); font-size: 2.6rem; font-weight: 700; color: var(--dorado-suave); line-height: 1; }
+    .trova__cifra span { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.78); max-width: 220px; line-height: 1.4; }
+    .trova__firma { font-size: 0.78rem !important; font-weight: 700 !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dorado-suave) !important; margin: 0 !important; }
+
+    .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .galeria--tres { max-width: 1040px; margin: 0 auto; gap: 24px; }
+    .galeria__item { position: relative; margin: 0; overflow: hidden; border-radius: 10px; aspect-ratio: 4 / 3; border: 1px solid var(--dorado-linea); background: var(--gris); }
+    .galeria__item img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+    .galeria__item:hover img { transform: scale(1.06); }
+    .galeria__item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 14px; background: linear-gradient(180deg, transparent, rgba(5,47,44,0.85)); color: #fff; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .video-marco { max-width: 980px; margin: 0 auto; padding: 14px; border: 1px solid var(--dorado-linea); border-radius: 18px; background: #fff; box-shadow: 0 18px 50px rgba(7,63,59,0.06); }
+    .video-marco__inner { aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid rgba(201,168,106,0.3); background: linear-gradient(180deg, #F7FAF9 0%, #E8EFED 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 28px; position: relative; overflow: hidden; }
+    .video-marco__inner::after { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(201,168,106,0.18); border-radius: 6px; pointer-events: none; }
+    .video-marco__icono { width: 74px; height: 74px; border-radius: 50%; background: var(--petroleo); display: grid; place-items: center; box-shadow: 0 10px 28px rgba(7,63,59,0.22); }
+    .video-marco__icono svg { width: 28px; height: 28px; fill: #F3EBDD; margin-left: 4px; }
+    .video-marco__titulo { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; letter-spacing: 0.05em; color: var(--petroleo); margin: 8px 0 0; }
+    .video-marco__texto { font-size: 0.92rem; color: var(--texto-suave); margin: 0; max-width: 420px; }
 
     .site-footer { background: var(--petroleo-profundo); color: rgba(255,255,255,0.75); padding: 64px 0 30px; }
     .site-footer__top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 38px; border-bottom: 1px solid rgba(255,255,255,0.12); }
@@ -299,25 +416,36 @@
     .modal__error { color: #B4432E; font-size: 0.8rem; min-height: 18px; margin: 0; }
 
     @media (max-width: 980px) {
-      .nav { display: none; position: absolute; top: 78px; left: 0; right: 0; background: var(--blanco); flex-direction: column; align-items: flex-start; padding: 24px 5%; gap: 18px; border-bottom: 1px solid var(--borde); box-shadow: 0 20px 40px rgba(7,63,59,0.08); }
+      .site-header__inner { display: flex; justify-content: space-between; min-height: 78px; }
+      .nav { display: none; position: absolute; top: 78px; left: 0; right: 0; background: var(--petroleo); flex-direction: column; align-items: flex-start; padding: 24px 5%; gap: 18px; border-bottom: 1px solid rgba(201,168,106,0.2); box-shadow: 0 20px 40px rgba(7,63,59,0.18); }
       .nav--abierta { display: flex; }
-      .nav__cta { display: inline-flex; }
       .menu-btn { display: block; }
       .hero__grid, .grid-2 { grid-template-columns: 1fr; gap: 54px; }
       .hero__contenido { max-width: 680px; }
       .hero__visual { max-width: 480px; margin: 0 auto; }
       .hero__marco { aspect-ratio: 4 / 4.4; }
       .grid-3, .grid-5 { grid-template-columns: repeat(2, 1fr); }
+      .galeria { grid-template-columns: repeat(2, 1fr); }
+      .trova__panel { grid-template-columns: 1fr; gap: 32px; padding: 44px 34px; text-align: center; }
+      .trova__logos { align-items: center; }
+      .trova__cifra { justify-content: center; }
     }
     @media (max-width: 640px) {
       .section { padding: 74px 0; }
       .hero { padding: 48px 0 70px; }
       .hero__grid { min-height: 0; }
       h1 { font-size: 3rem; }
-      .grid-3, .grid-5, .formulario__fila { grid-template-columns: 1fr; }
+      .grid-3, .grid-5, .formulario__fila, .galeria { grid-template-columns: 1fr; }
+      .trova { padding: 56px 0; }
+      .trova__panel { padding: 36px 24px; }
+      .trova__logos img { height: 40px; }
+      .trova__logos img.trova__logo-julissa { height: 46px; }
+      .trova__cifra strong { font-size: 2.1rem; }
       .hero__etiqueta { left: 10px; bottom: 18px; padding: 14px 18px; }
       .hero__sello { width: 84px; height: 84px; right: 8px; top: 24px; font-size: 0.55rem; }
       .modal__card { padding: 30px 24px; }
+      .contacto-marco { padding: 34px 22px; border-radius: 42px; }
+      .contacto-marco::before { border-radius: 32px; inset: 8px; }
       .site-header__inner { min-height: 68px; }
       .nav { top: 68px; }
       .marca__texto { font-size: 1.1rem; }
@@ -330,17 +458,17 @@
     <div class="container site-header__inner">
       <a href="#inicio" class="marca" aria-label="Julissa Márquez - Inicio">
         <span class="marca__simbolo">JM</span>
-        <span class="marca__texto">Julissa Márquez<small>Finanzas · Inversiones</small></span>
+        <span class="marca__texto">Julissa Márquez<small>Finanzas · Inversiones · Bienes raíces</small></span>
       </a>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
       <nav class="nav" id="nav">
-        <a href="#necesidades">¿Por dónde empezar?</a>
-        <a href="#propuesta">Mi propuesta</a>
-        <a href="#caminos">Cómo conectar</a>
-        <a href="#proyectos">Oportunidades</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#contacto" class="btn btn--small nav__cta">Hablemos</a>
+        <a href="#sobre-mi">Conóceme</a>
+        <a href="#propuesta">Oportunidades inmobiliarias</a>
+        <a href="#trova">Trova</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencias">Testimonios</a>
+        <a href="#contacto">Contacto</a>
       </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
     </div>
   </header>
 
@@ -365,7 +493,7 @@
           </div>
           <div class="hero__etiqueta">
             <strong>Julissa Márquez</strong>
-            Información y conexiones para avanzar con confianza.
+            CEO de Inversiones Trova · Finanzas y bienes raíces.
           </div>
           <div class="hero__sello">Con claridad<br>hacia tus metas</div>
         </div>
@@ -464,90 +592,84 @@
       </div>
     </section>
 
-    <!-- 5. PROYECTOS Y PROPIEDADES -->
+    <!-- 5. PROYECTOS -->
     <section class="section section--gris" id="proyectos">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Proyectos y propiedades</span>
-          <h2>Descubre nuevas oportunidades inmobiliarias.</h2>
-          <p class="lead">El sector inmobiliario ofrece distintas alternativas para quienes buscan comprar, vender o explorar posibilidades de inversión. Conoce los proyectos y propiedades disponibles, solicita información y conversemos sobre aquello que estás buscando.</p>
-          <a href="#contacto" class="btn">Conocer oportunidades <span class="btn__arrow">→</span></a>
+          <span class="eyebrow">Proyectos</span>
+          <h2>PROYECTOS CULMINADOS</h2>
+          <p class="lead">Una muestra de proyectos que hemos acompañado y llevado a buen término. Cada obra representa el resultado de una visión estratégica y un trabajo en equipo.</p>
+          <div class="linea-dorada"></div>
         </div>
-        <div class="grid-3">
-          <article class="proyecto">
-            <div class="proyecto__foto">Espacio para fotografía real</div>
-            <div class="proyecto__cuerpo">
-              <h3>Proyecto 01</h3>
-              <ul class="proyecto__datos">
-                <li><span>Ubicación:</span> por completar</li>
-                <li><span>Características:</span> por completar</li>
-                <li><span>Precio:</span> por completar</li>
-                <li><span>Disponibilidad:</span> por completar</li>
-              </ul>
-              <p>Aquí irá la información real del proyecto.</p>
-            </div>
-          </article>
-          <article class="proyecto">
-            <div class="proyecto__foto">Espacio para fotografía real</div>
-            <div class="proyecto__cuerpo">
-              <h3>Proyecto 02</h3>
-              <ul class="proyecto__datos">
-                <li><span>Ubicación:</span> por completar</li>
-                <li><span>Características:</span> por completar</li>
-                <li><span>Precio:</span> por completar</li>
-                <li><span>Disponibilidad:</span> por completar</li>
-              </ul>
-              <p>Aquí irá la información real del proyecto.</p>
-            </div>
-          </article>
-          <article class="proyecto">
-            <div class="proyecto__foto">Espacio para fotografía real</div>
-            <div class="proyecto__cuerpo">
-              <h3>Proyecto 03</h3>
-              <ul class="proyecto__datos">
-                <li><span>Ubicación:</span> por completar</li>
-                <li><span>Características:</span> por completar</li>
-                <li><span>Precio:</span> por completar</li>
-                <li><span>Disponibilidad:</span> por completar</li>
-              </ul>
-              <p>Aquí irá la información real del proyecto.</p>
-            </div>
-          </article>
+        <div class="galeria galeria--tres">
+          <figure class="galeria__item"><img src="img/proyectos/proyecto-10.jpg" alt="Proyecto culminado" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><img src="img/proyectos/proyecto-11.jpg" alt="Proyecto culminado" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+          <figure class="galeria__item"><img src="img/proyectos/proyecto-12.jpg" alt="Proyecto culminado" loading="lazy"><figcaption>Proyecto culminado</figcaption></figure>
+        </div>
+        <div style="text-align:center; margin-top:40px;">
+          <a href="#contacto" class="btn">Conocer oportunidades <span class="btn__arrow">→</span></a>
         </div>
       </div>
     </section>
 
-    <!-- 6. EXPERIENCIAS -->
-    <section class="section section--claro" id="experiencias">
+    <!-- 6. VIDEO -->
+    <section class="section section--claro" id="video">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Experiencias de clientes</span>
-          <h2>La confianza se construye con experiencias.</h2>
-          <p class="lead">Cada conversación, decisión y experiencia representa una oportunidad para aprender y crecer. Conoce las experiencias de personas que han compartido conmigo parte de su camino en el mundo de las inversiones y los bienes raíces.</p>
-          <a href="#contacto" class="btn btn--outline">Quiero conocer más</a>
+          <span class="eyebrow">Conoce más</span>
+          <h2>UNA MIRADA MÁS CERCANA</h2>
+          <p class="lead">Próximamente podrás ver un video con más sobre mi trabajo, mi enfoque y la forma en que acompaño a las personas en sus decisiones.</p>
+          <div class="linea-dorada"></div>
+        </div>
+        <div class="video-marco">
+          <div class="video-marco__inner">
+            <div class="video-marco__icono" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+            </div>
+            <p class="video-marco__titulo">ESPACIO PARA VIDEO</p>
+            <p class="video-marco__texto">Aquí podrás insertar tu video de presentación o un video de YouTube / Instagram.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INVERSIONISTAS Y TESTIMONIOS -->
+    <section class="section section--gris" id="experiencias">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Nuestros inversionistas</span>
+          <h2>INVERSIONISTAS Y TESTIMONIOS</h2>
+          <p class="lead">La confianza se construye con experiencias reales. Aquí podrás conocer las palabras de personas que han confiado en este camino y han compartido su experiencia.</p>
+          <div class="linea-dorada"></div>
         </div>
         <div class="grid-3">
           <div class="testimonio">
+            <div class="testimonio__foto">Foto</div>
             <div class="testimonio__comillas">“</div>
-            <p>Espacio reservado para una experiencia real. Agrega aquí el testimonio con autorización de la persona.</p>
-            <div class="testimonio__autor">Nombre de la persona · foto (si corresponde)</div>
+            <p>Espacio para el testimonio de un inversionista. Aquí puedes colocar su experiencia real, en sus propias palabras.</p>
+            <div class="testimonio__autor">Lidia Guardamino</div>
           </div>
           <div class="testimonio">
+            <div class="testimonio__foto">Foto</div>
             <div class="testimonio__comillas">“</div>
-            <p>Espacio reservado para una experiencia concreta. Evita resultados inventados: cuenta qué pasó y cómo fue el proceso.</p>
-            <div class="testimonio__autor">Nombre de la persona · foto (si corresponde)</div>
+            <p>Espacio para el testimonio de un inversionista. Comparte cómo fue el proceso y qué valoró de la experiencia.</p>
+            <div class="testimonio__autor">Juan Manuel García</div>
           </div>
           <div class="testimonio">
+            <div class="testimonio__foto">Foto</div>
             <div class="testimonio__comillas">“</div>
-            <p>Espacio reservado para otra experiencia real. Puedes incluir nombre, fotografía y una vivencia específica.</p>
-            <div class="testimonio__autor">Nombre de la persona · foto (si corresponde)</div>
+            <p>Espacio para el testimonio de un inversionista. Una experiencia concreta ayuda a otros a dar su siguiente paso.</p>
+            <div class="testimonio__autor">Deisy Sivvipaucar</div>
           </div>
+        </div>
+        <div style="text-align:center; margin-top:40px;">
+          <a href="#contacto" class="btn btn--outline">Quiero conocer más</a>
         </div>
       </div>
     </section>
 
     <!-- 7. SOBRE MÍ -->
-    <section class="section section--gris" id="sobre-mi">
+    <section class="section section--claro" id="sobre-mi">
       <div class="container grid-2">
         <div class="sobre-mi__visual">
           <img src="img/julissa-marquez-web.jpg" alt="Julissa Márquez" width="900" height="1100" loading="lazy">
@@ -555,16 +677,41 @@
         <div class="sobre-mi__texto">
           <span class="eyebrow">Sobre mí</span>
           <h2>Soy Julissa Márquez.</h2>
-          <p class="lead">Me apasiona el mundo de las finanzas, las inversiones y los bienes raíces. Creo que contar con información, desarrollar una visión estratégica y conectar con las personas correctas puede abrir nuevas posibilidades.</p>
-          <p class="texto-suave">A través de este espacio quiero compartir conocimientos, acercarte oportunidades y construir relaciones de confianza con personas que, como tú, buscan aprender, invertir y crecer.</p>
-          <p class="texto-suave">Mi propósito es ayudarte a mirar nuevas posibilidades y dar el siguiente paso con mayor claridad.</p>
+          <p class="lead">Hace 4 años decidí abrirme camino en el mundo de las inversiones inmobiliarias. Desde entonces he participado en la compra y venta de propiedades a través de remates judiciales, compras directas y flipping inmobiliario.</p>
+          <p class="texto-suave">Hoy, como <strong>CEO de Inversiones Trova</strong>, continúo desarrollando mi pasión por encontrar oportunidades en el mercado inmobiliario. En un año desarrollamos <strong>más de 15 proyectos</strong> junto a inversionistas que confiaron en nuestra gestión.</p>
+          <p class="texto-suave">Mi propósito es ayudarte a dar el siguiente paso con mayor claridad.</p>
           <a href="#contacto" class="btn">Conectemos <span class="btn__arrow">→</span></a>
           <div class="sobre-mi__firma">Julissa Márquez</div>
         </div>
       </div>
     </section>
 
-    <!-- 8. CONTACTO -->
+    <!-- 8. TROVA INVERSIONES -->
+    <section class="trova" id="trova">
+      <div class="container">
+        <div class="trova__panel">
+          <div class="trova__logos">
+            <span class="eyebrow">Respaldo empresarial</span>
+            <img src="img/logo-trova-blanco.png" alt="Inversiones Trova" loading="lazy">
+            <span class="trova__sep" aria-hidden="true"></span>
+            <img class="trova__logo-julissa" src="img/logo-julissa-blanco.png" alt="Julissa Márquez" loading="lazy">
+          </div>
+          <div class="trova__contenido">
+            <h2>CÓMO NACE TROVA INVERSIONES</h2>
+            <p class="trova__lead">Nació de la experiencia en el mercado inmobiliario peruano y de una convicción: las oportunidades bien gestionadas transforman patrimonios.</p>
+            <p>Somos una empresa especializada en inversiones inmobiliarias. Participamos en proyectos de inversión, compra y venta de propiedades y oportunidades en bienes raíces, con devolución de capital e intereses conforme a los acuerdos establecidos.</p>
+            <p>Trabajamos con una visión orientada al desarrollo de proyectos inmobiliarios y a la construcción de patrimonio.</p>
+            <div class="trova__cifra">
+              <strong>+15</strong>
+              <span>proyectos desarrollados en un año</span>
+            </div>
+            <p class="trova__firma">Julissa Márquez · CEO de Inversiones Trova</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACTO -->
     <section class="section section--oscuro" id="contacto">
       <div class="container">
         <div class="section__head">
@@ -572,45 +719,62 @@
           <h2>Tu próximo paso puede comenzar aquí.</h2>
           <p class="lead">Cuéntame qué estás buscando. Me encantará conocer tus objetivos y saber cómo podemos conectar.</p>
         </div>
-        <form class="formulario" id="contactForm">
-          <div class="formulario__fila">
-            <div class="campo">
-              <label for="cf-nombre">Nombre y apellido</label>
-              <input id="cf-nombre" name="nombre" type="text" placeholder="Tu nombre completo" required>
-            </div>
-            <div class="campo">
-              <label for="cf-whatsapp">Número de WhatsApp</label>
-              <input id="cf-whatsapp" name="whatsapp" type="tel" placeholder="Ej. 949 207 716" required>
-            </div>
+        <div class="contacto-marco">
+          <div class="contacto-marco__titulo">
+            <h3>ENVÍAME TU CONSULTA</h3>
+            <p>Completa tus datos y te responderé por WhatsApp.</p>
           </div>
-          <div class="formulario__fila">
-            <div class="campo">
-              <label for="cf-correo">Correo electrónico</label>
-              <input id="cf-correo" name="correo" type="email" placeholder="tu@correo.com" required>
+          <form class="formulario" id="contactForm">
+            <div class="formulario__fila">
+              <div class="campo">
+                <label for="cf-nombre">Nombre y apellido</label>
+                <input id="cf-nombre" name="nombre" type="text" placeholder="Tu nombre completo" required>
+              </div>
+              <div class="campo">
+                <label for="cf-whatsapp">Número de WhatsApp</label>
+                <input id="cf-whatsapp" name="whatsapp" type="tel" placeholder="Ej. 949 207 716" required>
+              </div>
+            </div>
+            <div class="formulario__fila">
+              <div class="campo">
+                <label for="cf-correo">Correo electrónico</label>
+                <input id="cf-correo" name="correo" type="email" placeholder="tu@correo.com" required>
+              </div>
+              <div class="campo">
+                <label for="cf-interes">¿En qué puedo ayudarte?</label>
+                <select id="cf-interes" name="interes" required>
+                  <option value="">Selecciona una opción</option>
+                  <option>Deseo invertir en proyectos</option>
+                  <option>Deseo ingresar a la comunidad inmobiliaria</option>
+                  <option>Tengo una propiedad que deseo vender</option>
+                  <option>Deseo una asesoría</option>
+                  <option>Soy agente inmobiliario y quiero ser aliado</option>
+                  <option>Otro</option>
+                </select>
+              </div>
             </div>
             <div class="campo">
-              <label for="cf-interes">¿En qué puedo ayudarte?</label>
-              <select id="cf-interes" name="interes" required>
-                <option value="">Selecciona una opción</option>
-                <option>Deseo invertir en proyectos</option>
-                <option>Deseo ingresar a la comunidad inmobiliaria</option>
-                <option>Tengo una propiedad que deseo vender</option>
-                <option>Deseo una asesoría</option>
-                <option>Soy agente inmobiliario y quiero ser aliado</option>
-                <option>Otro</option>
-              </select>
+              <label for="cf-mensaje">Cuéntame brevemente sobre tu interés</label>
+              <textarea id="cf-mensaje" name="mensaje" placeholder="Escribe aquí tu consulta..." required></textarea>
             </div>
-          </div>
-          <div class="campo">
-            <label for="cf-mensaje">Cuéntame brevemente sobre tu interés</label>
-            <textarea id="cf-mensaje" name="mensaje" placeholder="Escribe aquí tu consulta..." required></textarea>
-          </div>
-          <p class="modal__error" id="contactError" aria-live="polite"></p>
-          <button type="submit" class="btn btn--light">Enviar mi consulta por WhatsApp <span class="btn__arrow">→</span></button>
-          <p class="formulario__nota">Al enviar, se abrirá WhatsApp con tu mensaje listo para enviar a +51 949 207 716.</p>
-        </form>
+            <p class="modal__error" id="contactError" aria-live="polite"></p>
+            <button type="submit" class="btn btn--light">Enviar mi consulta por WhatsApp <span class="btn__arrow">→</span></button>
+            <p class="formulario__nota">Al enviar, se abrirá WhatsApp con tu mensaje listo para enviar a +51 949 207 716.</p>
+          </form>
+        </div>
+        <div class="redes redes--centro" aria-label="Redes sociales">
+          <a class="red-social" href="https://instagram.com/julissamarquez.oficial" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3zm11 1.5a1 1 0 100 2 1 1 0 000-2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+          </a>
+          <a class="red-social" href="https://www.facebook.com/julissamarquez.oficial" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>
+          </a>
+          <a class="red-social" href="https://www.tiktok.com/@julissamarquez.oficial" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.3 1.77 1.2 3.24 2.7 4.26 1 .67 2.1 1.03 3.3 1.1V12c-2.16-.04-4.07-.7-5.8-2.02v5.5c0 1.7-.5 3.24-1.55 4.58A7.38 7.38 0 019.2 22.7a7.46 7.46 0 01-5.12-1.06 7.57 7.57 0 01-3.34-4.58 7.44 7.44 0 01.63-5.52 7.53 7.53 0 014.3-3.74 7.4 7.4 0 014.1-.22v3.86a3.72 3.72 0 00-3.07.3 3.63 3.63 0 00-1.78 2.3 3.66 3.66 0 00.4 2.9 3.7 3.7 0 002.4 1.73c.84.2 1.67.13 2.45-.2a3.7 3.7 0 002.16-3.41V2h3.17c.03.34.05.67.1 1z"/></svg>
+          </a>
+        </div>
         <div class="contacto__datos">
-          <span>WhatsApp: <a href="https://wa.me/51949207716?text=Hola%20Julissa%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20mis%20metas." target="_blank" rel="noopener">+51 949 207 716</a></span>
+          <span>WhatsApp asesoría directa: <a href="https://wa.me/51949207716?text=Hola%20Julissa%2C%20quisiera%20una%20asesor%C3%ADa%20directa." target="_blank" rel="noopener">+51 949 207 716</a></span>
           <span>Instagram: <a href="https://instagram.com/julissamarquez.oficial" target="_blank" rel="noopener">@julissamarquez.oficial</a></span>
         </div>
       </div>
@@ -633,9 +797,21 @@
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#contacto">Contacto</a>
         </div>
-        <div class="site-footer__enlaces">
-          <a href="https://instagram.com/julissamarquez.oficial" target="_blank" rel="noopener">Instagram: @julissamarquez.oficial</a>
-          <a href="https://wa.me/51949207716" target="_blank" rel="noopener">WhatsApp: +51 949 207 716</a>
+        <div>
+          <div class="redes" aria-label="Redes sociales">
+            <a class="red-social" href="https://instagram.com/julissamarquez.oficial" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3zm11 1.5a1 1 0 100 2 1 1 0 000-2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+            </a>
+            <a class="red-social" href="https://www.facebook.com/julissamarquez.oficial" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 10-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0022 12z"/></svg>
+            </a>
+            <a class="red-social" href="https://www.tiktok.com/@julissamarquez.oficial" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c.3 1.77 1.2 3.24 2.7 4.26 1 .67 2.1 1.03 3.3 1.1V12c-2.16-.04-4.07-.7-5.8-2.02v5.5c0 1.7-.5 3.24-1.55 4.58A7.38 7.38 0 019.2 22.7a7.46 7.46 0 01-5.12-1.06 7.57 7.57 0 01-3.34-4.58 7.44 7.44 0 01.63-5.52 7.53 7.53 0 014.3-3.74 7.4 7.4 0 014.1-.22v3.86a3.72 3.72 0 00-3.07.3 3.63 3.63 0 00-1.78 2.3 3.66 3.66 0 00.4 2.9 3.7 3.7 0 002.4 1.73c.84.2 1.67.13 2.45-.2a3.7 3.7 0 002.16-3.41V2h3.17c.03.34.05.67.1 1z"/></svg>
+            </a>
+            <a class="red-social" href="https://wa.me/51949207716?text=Hola%20Julissa%2C%20quisiera%20una%20asesor%C3%ADa%20directa." target="_blank" rel="noopener" aria-label="WhatsApp asesoría directa">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.38a9.86 9.86 0 0 1-1.52-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.9-9.88 9.9zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+            </a>
+          </div>
         </div>
       </div>
       <div class="site-footer__bottom">
@@ -807,6 +983,13 @@
     })();
   </script>
 
+  <a class="wa-flotante" href="https://wa.me/51949207716?text=Hola%20Julissa%2C%20quisiera%20una%20asesor%C3%ADa%20directa." target="_blank" rel="noopener" aria-label="WhatsApp asesoría directa">
+    <span class="wa-flotante__circulo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.24-.38a9.86 9.86 0 0 1-1.52-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.9-9.88 9.9zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+    </span>
+    <span class="wa-flotante__texto">Asesoría directa</span>
+  </a>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -822,3 +1005,4 @@
   </script>
 </body>
 </html>
+
