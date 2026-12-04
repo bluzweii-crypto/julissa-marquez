@@ -245,6 +245,17 @@
     .testimonio__comillas { font-family: var(--serif); font-size: 3rem; line-height: 0.7; color: rgba(22,140,131,0.3); text-align: center; }
     .testimonio p { font-size: 0.94rem; color: var(--texto-suave); margin: 18px 0; text-align: center; }
     .testimonio__autor { font-size: 0.8rem; font-weight: 700; color: var(--petroleo); text-align: center; text-transform: uppercase; letter-spacing: 0.04em; }
+    .testimonio__rol { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--turquesa); text-align: center; margin-top: 6px; }
+    .testimonios__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+    .testimonio-destacado { display: grid; grid-template-columns: 300px 1fr; gap: 34px; align-items: center; margin-bottom: 32px; }
+    .testimonio-destacado__video { padding: 10px; border: 1px solid var(--dorado-linea); border-radius: 18px; background: #fff; box-shadow: 0 18px 40px rgba(7,63,59,0.08); }
+    .testimonio-destacado__video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #042421; }
+    .testimonio-destacado__pie { margin: 10px 0 2px; text-align: center; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto-suave); }
+    .testimonio--destacado { min-height: 0; padding: 40px 44px; display: flex; flex-direction: column; justify-content: center; }
+    .testimonio--destacado .testimonio__comillas { text-align: left; }
+    .testimonio--destacado p { font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.75; color: var(--petroleo); text-align: left; margin: 18px 0 24px; }
+    .testimonio--destacado .testimonio__autor { text-align: left; font-size: 0.84rem; letter-spacing: 0.1em; }
+    .testimonio--destacado .testimonio__rol { text-align: left; }
 
     .sobre-mi__visual { position: relative; }
     .sobre-mi__visual img { border-radius: 8px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; width: 100%; }
@@ -364,15 +375,6 @@
     .trova__cifra strong { font-family: var(--serif); font-size: 2.6rem; font-weight: 700; color: var(--dorado-suave); line-height: 1; }
     .trova__cifra span { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.78); max-width: 220px; line-height: 1.4; }
     .trova__firma { font-size: 0.78rem !important; font-weight: 700 !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dorado-suave) !important; margin: 0 !important; }
-    .trova__extra { grid-column: 1 / -1; display: grid; grid-template-columns: 300px 1fr; gap: 30px; margin-top: 30px; position: relative; z-index: 2; align-items: center; }
-    .trova__video { width: 100%; padding: 10px; border: 1px solid rgba(201,168,106,0.35); border-radius: 18px; background: rgba(255,255,255,0.06); box-shadow: 0 18px 40px rgba(0,0,0,0.18); }
-    .trova__video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #042421; }
-    .trova__video-pie { margin: 10px 0 2px; text-align: center; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.72); }
-    .testimonio--trova { background: rgba(255,255,255,0.06); border-color: rgba(201,168,106,0.35); border-radius: 18px; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
-    .testimonio--trova::before { background: linear-gradient(90deg, var(--dorado-suave), transparent); }
-    .testimonio--trova p { color: rgba(255,255,255,0.82); }
-    .testimonio--trova .testimonio__comillas { color: rgba(201,168,106,0.55); }
-    .testimonio--trova .testimonio__autor { color: var(--dorado-suave); }
 
     .carrusel { max-width: 1040px; margin: 0 auto; }
     .carrusel__viewport { overflow: hidden; }
@@ -439,15 +441,15 @@
       .trova__panel { grid-template-columns: 1fr; gap: 32px; padding: 44px 34px; text-align: center; }
       .trova__logos { align-items: center; }
       .trova__cifra { justify-content: center; }
-      .trova__extra { grid-template-columns: 1fr; }
-      .trova__video { max-width: 300px; margin: 0 auto; }
+      .testimonio-destacado { grid-template-columns: 1fr; gap: 26px; }
+      .testimonio-destacado__video { max-width: 300px; margin: 0 auto; }
     }
     @media (max-width: 640px) {
       .section { padding: 74px 0; }
       .hero { padding: 48px 0 70px; }
       .hero__grid { min-height: 0; }
       h1 { font-size: 3rem; }
-      .grid-3, .grid-5, .formulario__fila { grid-template-columns: 1fr; }
+      .grid-3, .grid-5, .testimonios__grid, .formulario__fila { grid-template-columns: 1fr; }
       .carrusel__item { flex-basis: 100%; }
       .carrusel__contador { min-width: 0; font-size: 0.68rem; }
       .trova { padding: 56px 0; }
@@ -455,7 +457,7 @@
       .trova__logos img { height: 40px; }
       .trova__logos img.trova__logo-julissa { height: 46px; }
       .trova__cifra strong { font-size: 2.1rem; }
-      .trova__video { max-width: 260px; }
+      .testimonio-destacado__video { max-width: 260px; }
       .hero__etiqueta { left: 10px; bottom: 18px; padding: 14px 18px; }
       .hero__sello { width: 84px; height: 84px; right: 8px; top: 24px; font-size: 0.55rem; }
       .modal__card { padding: 30px 24px; }
@@ -655,18 +657,27 @@
           <p class="lead">La confianza se construye con experiencias reales. Aquí podrás conocer las palabras de personas que han confiado en este camino y han compartido su experiencia.</p>
           <div class="linea-dorada"></div>
         </div>
-        <div class="grid-3">
+        <div class="testimonio-destacado">
+          <div class="testimonio-destacado__video">
+            <video controls playsinline preload="metadata" width="576" height="1024" poster="testimonio-juan-poster.jpg">
+              <source src="testimonio-juan.mp4" type="video/mp4">
+              Tu navegador no soporta video HTML5.
+            </video>
+            <p class="testimonio-destacado__pie">Testimonio · Juan Manuel García</p>
+          </div>
+          <div class="testimonio testimonio--destacado">
+            <div class="testimonio__comillas">“</div>
+            <p>La principal razón por la que decidí invertir con ustedes es la confianza que lograron transmitirme. La información fue muy clara y me mostraron evidencias de proyectos anteriores con gran éxito.</p>
+            <div class="testimonio__autor">Juan Manuel García</div>
+            <div class="testimonio__rol">Inversionista</div>
+          </div>
+        </div>
+        <div class="testimonios__grid">
           <div class="testimonio">
             <div class="testimonio__foto">Foto</div>
             <div class="testimonio__comillas">“</div>
             <p>Espacio para el testimonio de un inversionista. Aquí puedes colocar su experiencia real, en sus propias palabras.</p>
             <div class="testimonio__autor">Lidia Guardamino</div>
-          </div>
-          <div class="testimonio">
-            <div class="testimonio__foto">Foto</div>
-            <div class="testimonio__comillas">“</div>
-            <p>Espacio para el testimonio de un inversionista. Comparte cómo fue el proceso y qué valoró de la experiencia.</p>
-            <div class="testimonio__autor">Juan Manuel García</div>
           </div>
           <div class="testimonio">
             <div class="testimonio__foto">Foto</div>
@@ -719,20 +730,6 @@
               <span>proyectos desarrollados en 4 años</span>
             </div>
             <p class="trova__firma">Julissa Márquez · CEO de Inversiones Trova</p>
-          </div>
-          <div class="trova__extra">
-            <div class="trova__video">
-              <video controls playsinline preload="metadata" width="576" height="1024" poster="testimonio-juan-poster.jpg">
-                <source src="testimonio-juan.mp4" type="video/mp4">
-                Tu navegador no soporta video HTML5.
-              </video>
-              <p class="trova__video-pie">Testimonio · Juan Manuel García</p>
-            </div>
-            <div class="testimonio testimonio--trova">
-              <div class="testimonio__comillas">“</div>
-              <p>La principal razón por la que decidí invertir con ustedes es la confianza que lograron transmitirme. La información fue muy clara y me mostraron evidencias de proyectos anteriores con gran éxito.</p>
-              <div class="testimonio__autor">Juan Manuel García</div>
-            </div>
           </div>
         </div>
       </div>
