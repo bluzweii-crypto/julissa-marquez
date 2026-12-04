@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -364,13 +364,10 @@
     .trova__cifra strong { font-family: var(--serif); font-size: 2.6rem; font-weight: 700; color: var(--dorado-suave); line-height: 1; }
     .trova__cifra span { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.78); max-width: 220px; line-height: 1.4; }
     .trova__firma { font-size: 0.78rem !important; font-weight: 700 !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dorado-suave) !important; margin: 0 !important; }
-    .trova__extra { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 26px; position: relative; z-index: 2; }
-    .trova__video { padding: 12px; border: 1px solid rgba(201,168,106,0.35); border-radius: 18px; background: rgba(255,255,255,0.06); }
-    .trova__video .video-marco__inner { aspect-ratio: 16 / 9; padding: 20px; border-color: rgba(201,168,106,0.3); background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 100%); }
-    .trova__video .video-marco__icono { width: 58px; height: 58px; background: rgba(255,255,255,0.12); border: 1px solid rgba(201,168,106,0.55); box-shadow: none; }
-    .trova__video .video-marco__icono svg { width: 22px; height: 22px; }
-    .trova__video .video-marco__titulo { color: #fff; font-size: 1.1rem; }
-    .trova__video .video-marco__texto { color: rgba(255,255,255,0.7); font-size: 0.8rem; }
+    .trova__extra { grid-column: 1 / -1; display: grid; grid-template-columns: 300px 1fr; gap: 30px; margin-top: 30px; position: relative; z-index: 2; align-items: center; }
+    .trova__video { width: 100%; padding: 10px; border: 1px solid rgba(201,168,106,0.35); border-radius: 18px; background: rgba(255,255,255,0.06); box-shadow: 0 18px 40px rgba(0,0,0,0.18); }
+    .trova__video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: #042421; }
+    .trova__video-pie { margin: 10px 0 2px; text-align: center; font-size: 0.64rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.72); }
     .testimonio--trova { background: rgba(255,255,255,0.06); border-color: rgba(201,168,106,0.35); border-radius: 18px; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
     .testimonio--trova::before { background: linear-gradient(90deg, var(--dorado-suave), transparent); }
     .testimonio--trova p { color: rgba(255,255,255,0.82); }
@@ -392,14 +389,6 @@
     .carrusel__contador { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; color: var(--texto-suave); min-width: 120px; text-align: center; }
     .carrusel__siguiente { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--petroleo); background: var(--petroleo); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background .2s ease, transform .2s ease; }
     .carrusel__siguiente:hover { background: var(--turquesa); border-color: var(--turquesa); transform: translateY(-2px); }
-
-    .video-marco { max-width: 980px; margin: 0 auto; padding: 14px; border: 1px solid var(--dorado-linea); border-radius: 18px; background: #fff; box-shadow: 0 18px 50px rgba(7,63,59,0.06); }
-    .video-marco__inner { aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid rgba(201,168,106,0.3); background: linear-gradient(180deg, #F7FAF9 0%, #E8EFED 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 28px; position: relative; overflow: hidden; }
-    .video-marco__inner::after { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(201,168,106,0.18); border-radius: 6px; pointer-events: none; }
-    .video-marco__icono { width: 74px; height: 74px; border-radius: 50%; background: var(--petroleo); display: grid; place-items: center; box-shadow: 0 10px 28px rgba(7,63,59,0.22); }
-    .video-marco__icono svg { width: 28px; height: 28px; fill: #F3EBDD; margin-left: 4px; }
-    .video-marco__titulo { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; letter-spacing: 0.05em; color: var(--petroleo); margin: 8px 0 0; }
-    .video-marco__texto { font-size: 0.92rem; color: var(--texto-suave); margin: 0; max-width: 420px; }
 
     .site-footer { background: var(--petroleo-profundo); color: rgba(255,255,255,0.75); padding: 64px 0 30px; }
     .site-footer__top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; padding-bottom: 38px; border-bottom: 1px solid rgba(255,255,255,0.12); }
@@ -451,6 +440,7 @@
       .trova__logos { align-items: center; }
       .trova__cifra { justify-content: center; }
       .trova__extra { grid-template-columns: 1fr; }
+      .trova__video { max-width: 300px; margin: 0 auto; }
     }
     @media (max-width: 640px) {
       .section { padding: 74px 0; }
@@ -465,6 +455,7 @@
       .trova__logos img { height: 40px; }
       .trova__logos img.trova__logo-julissa { height: 46px; }
       .trova__cifra strong { font-size: 2.1rem; }
+      .trova__video { max-width: 260px; }
       .hero__etiqueta { left: 10px; bottom: 18px; padding: 14px 18px; }
       .hero__sello { width: 84px; height: 84px; right: 8px; top: 24px; font-size: 0.55rem; }
       .modal__card { padding: 30px 24px; }
@@ -655,28 +646,7 @@
       </div>
     </section>
 
-    <!-- 6. VIDEO -->
-    <section class="section section--claro" id="video">
-      <div class="container">
-        <div class="section__head">
-          <span class="eyebrow">Conoce más</span>
-          <h2>UNA MIRADA MÁS CERCANA</h2>
-          <p class="lead">Próximamente podrás ver un video con más sobre mi trabajo, mi enfoque y la forma en que acompaño a las personas en sus decisiones.</p>
-          <div class="linea-dorada"></div>
-        </div>
-        <div class="video-marco">
-          <div class="video-marco__inner">
-            <div class="video-marco__icono" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
-            </div>
-            <p class="video-marco__titulo">ESPACIO PARA VIDEO</p>
-            <p class="video-marco__texto">Aquí podrás insertar tu video de presentación o un video de YouTube / Instagram.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. INVERSIONISTAS Y TESTIMONIOS -->
+    <!-- 6. INVERSIONISTAS Y TESTIMONIOS -->
     <section class="section section--gris" id="experiencias">
       <div class="container">
         <div class="section__head">
@@ -752,18 +722,16 @@
           </div>
           <div class="trova__extra">
             <div class="trova__video">
-              <div class="video-marco__inner">
-                <div class="video-marco__icono" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
-                </div>
-                <p class="video-marco__titulo">ESPACIO PARA VIDEO</p>
-                <p class="video-marco__texto">Un video breve sobre Inversiones Trova.</p>
-              </div>
+              <video controls playsinline preload="metadata" width="576" height="1024" poster="testimonio-juan-poster.jpg">
+                <source src="testimonio-juan.mp4" type="video/mp4">
+                Tu navegador no soporta video HTML5.
+              </video>
+              <p class="trova__video-pie">Testimonio · Juan Manuel García</p>
             </div>
             <div class="testimonio testimonio--trova">
               <div class="testimonio__comillas">“</div>
-              <p>Espacio para el testimonio de una persona que confió en Inversiones Trova y vivió de cerca el proceso.</p>
-              <div class="testimonio__autor">Lidia Guardamino</div>
+              <p>La principal razón por la que decidí invertir con ustedes es la confianza que lograron transmitirme. La información fue muy clara y me mostraron evidencias de proyectos anteriores con gran éxito.</p>
+              <div class="testimonio__autor">Juan Manuel García</div>
             </div>
           </div>
         </div>
